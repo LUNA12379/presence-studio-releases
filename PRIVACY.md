@@ -2,7 +2,9 @@
 
 **English** · [한국어](PRIVACY.ko.md)
 
-Updated: November 1, 2026. Applies to the Presence Studio browser extension 1.4.0 and Windows app 2.9.0.
+Updated December 22, 2026. Covers extension 1.4.0–1.4.1 and Windows app 2.9.0–2.9.1.
+
+Opening the 1.4.1 popup checks the local companion using the browser type, extension version and random profile ID. Before pairing, this check sends no playback details. After pairing, the popup can display the playback state for this profile. Desktop 2.9.1 lets you review and copy versions and connection states locally. The issue links open GitHub forms without attaching diagnostics. Content you choose to submit in a public issue is public.
 
 Presence Studio is maintained by [LUNA12379](https://github.com/LUNA12379). It lets you share the media you choose to play on YouTube, YouTube Music and SoundCloud with your Discord activity and optional desktop/OBS overlays. The extension requires the separate Windows app. There is no Presence Studio account, advertising service, analytics SDK or developer-operated collection server.
 

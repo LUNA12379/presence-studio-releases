@@ -49,13 +49,20 @@ The installer is not code-signed yet. Windows may show an unknown-publisher warn
 
 Edge and Chrome can run together, including multiple browser profiles. Since 2.8.0, their tab identities are separate. The browser updates a store-installed extension automatically. If upgrading from a version older than 2.8.0, re-pin any previously pinned tab. The `storage` permission keeps pairing information and a random profile ID locally; they are not synced to a browser account.
 
-## Browser store pairing (2.9.0)
+## Browser store pairing
 
-Extension **1.4.0** is available on the **[Chrome Web Store](https://chromewebstore.google.com/detail/gplpaakngmgcpjlkckhiaiohgfhhalfg)**, published November 3, 2026. It requires Presence Studio **2.9.0 or later** and Discord desktop on Windows. Existing unpacked extensions remain supported.
+Install the [Chrome Web Store extension](https://chromewebstore.google.com/detail/gplpaakngmgcpjlkckhiaiohgfhhalfg) alongside **Presence Studio 2.9.0 or later** and Discord desktop on Windows. The extension detects playback and the Windows app sends the activity to Discord. Custom activities work without the extension.
 
 Install the store extension in Chrome or Edge, then open **Connections & settings → Browser extension → Create one-time pairing code** in the Windows app. Click the browser extension icon, enter the code and choose **Connect this browser**. Each code works once within 3 minutes. Pairing is saved locally and survives app, browser and computer restarts. Pair separately in each browser profile. No Discord token is needed; existing Application IDs and presets stay unchanged.
 
-An installation reminder appears when the app interface starts until a store extension has been paired. It waits for the first-run guide to close and can be dismissed with **Later**. The app does not open a browser or install anything automatically. After switching, disable the old unpacked extension to prevent duplicate activity reports.
+Desktop 2.9.1 supports **both 1.4.0 and 1.4.1**. Keep your paired browser while the store update rolls out. Disable old unpacked copies after switching to the store version. A separate reminder only appears if the startup guide is skipped and no store pairing is saved. Choose **Do not show again** or change this preference in **Connections & settings → Store extension**.
+
+### Check your connection
+
+1. Start the Windows app and Discord desktop. In the extension, check again. If needed, generate a new pairing code for this browser profile.
+2. Refresh the media tab, start playback and choose **Auto detect**. Under **Connections & settings**, check browser version, playback and Discord delivery separately. If media is detected but missing from the activity, check sharing, pinned tabs and excluded words.
+3. Choose **Check connection** after restarting Discord. “Sent” means Discord desktop acknowledged the current activity. Your Discord privacy settings determine who can see it.
+4. Open **Troubleshoot** for more help. Under **Help & feedback**, review version and connection diagnostics before copying them into a [public issue](https://github.com/LUNA12379/presence-studio/issues). Reports are never sent automatically.
 
 The browser updates a store-installed extension. For a local unpacked copy, reload it in the browser extension manager after an app update and refresh media tabs. Use **Disconnect** in the popup or app to revoke a store pairing. See the [privacy notice](PRIVACY.md) for local storage and Discord sharing details.
 
@@ -96,13 +103,13 @@ In **Customize**, the preview has **App & overlay** and **Discord activity** but
 
 To use the same photo in both places, choose it under **My images**, crop and save it, then use **Save as PNG**. Upload that PNG through **Register Discord image → Rich Presence → Art Assets**, save in the Developer Portal, and click **Refresh list** in the app. Images are not uploaded automatically. If you use a custom Application ID, upload to that application.
 
-From **2.8.1**, the app compares its bundled extension version with the version actually running in each browser. A mismatch banner opens the version list in **Connections & settings → Browser extension**. Reload older extensions; update the app first if the extension is newer. Extension **1.3.0 and later** reports its version even without media tabs. Older extensions appear as “Version unknown” when they send playback data; a disconnected extension cannot be inspected.
+The app checks each connected browser against the range of compatible extension versions. A warning for an unsupported or unknown version opens **Connections & settings → Browser extension**. Update older extensions in the browser or update the app if the extension is newer than the supported range. Only connected profiles can report versions.
 
 ## Overlays, presets and updates
 
 - **Desktop:** enable **Overlay → Show on desktop** and drag the card into position. Position lock and click-through are available.
 - **OBS:** add a Browser Source and paste the address and dimensions from the app. Keep the address private: it includes a local access key. OBS works independently of the desktop-overlay switch.
-- **Presets:** **Save as preset** uses the activity title as its name. Selecting an entry from **Saved presets** immediately applies its title, status, images, timer and link to Discord and overlays, enables sharing and restarts the timer. Use **Presets → Edit only** to load it without publishing, then **Show this activity** when ready. Saving or overwriting a preset alone does not change the shared activity.
+- **Presets:** **Save as preset** uses the activity title as its name. Selecting an entry from **Saved presets** immediately applies its title, status, images, timer and link to Discord and overlays and restarts the timer. If sharing is off, the app asks before enabling it. Use **Presets → Edit only** to load it without publishing, then **Show this activity** when ready. Saving or overwriting a preset alone does not change the shared activity.
 - **Updates:** use **Connections & settings → App updates**. Enable **Check for updates when the app starts** to check on launch. Select **Download new version**, then **Install and restart** when ready. Checking does not download or install anything. Downloaded installers are checked against the release's SHA-256 digest before installation. Store extensions update through the browser. For unpacked copies, reload the extension in the browser extension manager after its files change, then refresh media tabs.
 - **Shortcuts:** `Ctrl+Shift+P` toggles sharing; `Ctrl+Shift+O` toggles the desktop overlay. Closing the window keeps the app in the tray. Use **Quit** to exit completely.
 
